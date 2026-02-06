@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+	<title>Q3 Drill 2</title>
+
+	<style>
+		body {
+			background-image: url("BG.jpg");
+			background-size: cover;
+			background-repeat: no-repeat;
+			background-position: center;
+			background-attachment: fixed;
+			font-family: 'Poppins', sans-serif;
+		}
+
+		.container {
+			background-color: rgba(255, 255, 255, 0.9);
+			padding: 25px;
+			margin-top: 50px;
+			border-radius: 10px;
+			box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+		}
+
+		h1 {
+			font-weight: 600;
+		}
+
+		#output {
+			font-weight: 600;
+			color: green;
+			margin-top: 15px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+	
+	<h1>Basic Calculator Version 2.0</h1>
+
+	<details ontoggle="message()">
+     	<summary style="color: green;">Instructions</summary>
+     	<p id="para1">
+     		Enter two numbers and click the button to display their difference.
+     	</p>
+	</details>
+	
+	<br>
+
+	<form class="form-group">
+		<label>Enter 1st Number:</label>
+	    <input type="number" id="num1" class="form-control"
+	    placeholder="Input any number from 0 to 100" step="any">
+
+	    <br>
+
+	    <label>Enter 2nd Number:</label>
+	    <input type="number" id="num2" class="form-control"
+	    placeholder="Input any decimal number from 0 to 100" step="any">
+
+	    <br>
+
+		<button type="button" class="btn btn-success w-100" onclick="displayMe()">
+			Display Result
+		</button>
+	</form>
+
+	<p id="output" class="text-center"></p>
+
+	<script>
+		function message() {
+			console.log("Instructions toggled.");
+		}
+
+		function displayMe() {
+			let num_1 = Number(document.getElementById("num1").value);
+			let num_2 = Number(document.getElementById("num2").value);
+
+			let diff = num_2 - num_1;
+			
+			document.getElementById("output").innerHTML =
+				"The difference of the two numbers is: " + diff;
+		}
+	</script>
+
+	</div>
+</body>
+</html>
